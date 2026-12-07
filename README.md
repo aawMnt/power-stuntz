@@ -49,3 +49,18 @@ git commit -m "Update page"
 git push
 ```
 GitHub Pages republishes automatically in about a minute. The QR code does not change.
+
+### Important: bump the version number after a design change
+
+Phones keep `style.css` and `script.js` for up to 10 minutes. If the page changes but
+the old CSS is still saved, the page looks broken. To stop that, `index.html` loads them
+with a version number:
+
+```
+<link rel="stylesheet" href="style.css?v=2">
+<script src="script.js?v=2"></script>
+```
+
+Every time you change `style.css` or `script.js`, raise the number (`v=2` -> `v=3`) in
+**both** lines of `index.html`. Phones then download the new files straight away, and
+visitors never need to clear their cache.
